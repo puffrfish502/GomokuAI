@@ -1,9 +1,9 @@
 # GomokuAI —— 五子棋人机对弈与搜索实验
 
 > 计算概论B 课程大作业 · 2026 秋
-> 姓名：______　院系：______　GitHub：______　提交版本（commit / tag）：______
+> 姓名：陈思预　院系：化院　GitHub：https://github.com/puffrfish502/GomokuAI　提交版本（commit / tag）：v1.0.0 / 96a3567
 
-**当前进度**：第 0–9 步的程序与验证材料已完成，并已实现 Windows Tkinter 桌面版、可选黑棋三三/四四/长连禁手、玩家执黑或执白、三档难度、必防点、VCF/VCT、Zobrist 置换表、增量评估、对手 VCF/VCT 防守检测、PVS、Killer/History、受限静态搜索、实验性 LMR，以及可选的 NumPy Policy/Value 网络。命令行与桌面版共用规则、评估和搜索代码；197 项测试全部通过，8 对 NN 开关配对局及此前 320 条历史实验对局均可复盘。11 页 PDF 主文档对应此前第 9 步版本，尚未同步本次算法升级、禁手和先后手功能；姓名、院系、GitHub 地址和版本标签仍待补齐。
+**当前进度**：第 0–9 步的程序与验证材料已完成，并已实现 Windows Tkinter 桌面版、可选黑棋三三/四四/长连禁手、玩家执黑或执白、三档难度、必防点、VCF/VCT、Zobrist 置换表、增量评估、对手 VCF/VCT 防守检测、PVS、Killer/History、受限静态搜索、实验性 LMR，以及可选的 NumPy Policy/Value 网络。命令行与桌面版共用规则、评估和搜索代码；197 项测试全部通过，8 对 NN 开关配对局及此前 320 条历史实验对局均可复盘。11 页 PDF 主文档对应此前第 9 步版本，尚未同步本次算法升级、禁手和先后手功能；更新版 `GomokuAI_updated.pdf` 已补齐姓名、院系、GitHub 地址、克隆地址和版本标签，原始 `GomokuAI.pdf` 保留不变。
 
 **实测环境**：Windows 11 + Python 3.13。核心规则、手工搜索、CLI 和 GUI 只使用标准库；显式启用 NN、训练网络或运行 NN 模型测试时需要 NumPy。
 
@@ -158,7 +158,8 @@ GomokuAI/
 ├── examples/           # 完整对局记录
 ├── GomokuAI.bat        # Windows 双击启动桌面版
 ├── README.md
-└── GomokuAI.pdf        # 11 页历史主文档，尚未同步本次升级
+├── GomokuAI.pdf        # 11 页历史主文档，尚未同步本次升级
+└── GomokuAI_updated.pdf # 已补充 GitHub、克隆地址和 v1.0.0 / 96a3567
 ```
 
 **测试与导入组织**：`src/` 和 `tests/` 均作为包，源码统一使用 `from src.board import ...`，因此从项目根目录用 `python -m src.cli` 启动；测试以项目根目录作为顶层目录运行发现（`python -m unittest discover -s tests -t .`）。若省略 `-t .`，unittest 会把 `tests/` 当作顶层目录，导致导入失败。

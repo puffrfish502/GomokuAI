@@ -1,0 +1,683 @@
+{
+  "config": {
+    "games": 8,
+    "ai": "alphabeta",
+    "opponent": "greedy",
+    "depth": 2,
+    "time_limit": 0.15,
+    "radius": 1,
+    "seed": 20261219,
+    "opening": 2,
+    "search_options": {
+      "defense_vcf_depth": 0,
+      "defense_vct_depth": 0,
+      "defense_vct_budget": 15000,
+      "use_pvs": true,
+      "use_killers": true,
+      "use_lmr": false,
+      "qsearch_depth": 1,
+      "qsearch_budget": 2000,
+      "use_nn_prior": true,
+      "use_nn_eval": true,
+      "nn_weight": 0.25,
+      "nn_eval_calls": 16
+    }
+  },
+  "ai_wins": 7,
+  "ai_losses": 1,
+  "draws": 0,
+  "total_seconds": 5.677313599997433,
+  "ai_seconds": 5.166195399942808,
+  "ai_moves": 43,
+  "nodes": 1629,
+  "cutoffs": 154,
+  "records": [
+    {
+      "game": 1,
+      "seed": 20261219,
+      "ai_color": "black",
+      "outcome": "ai",
+      "winner": "black",
+      "plies": 15,
+      "moves": [
+        [
+          8,
+          8
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "seconds": 0.9195774999971036,
+      "ai_moves": 7,
+      "ai_seconds": 0.8389016000000993,
+      "nodes": 292,
+      "cutoffs": 26,
+      "tt_hits": 2,
+      "tt_cutoffs": 0,
+      "tt_stores": 41,
+      "tt_ordering": 8,
+      "nn_policy_calls": 5,
+      "qsearch_nodes": 316,
+      "nn_eval_attempts": 82,
+      "nn_eval_calls": 82,
+      "nn_eval_failures": 0,
+      "nn_policy_cache_hits": 5,
+      "killer_history_updates": 4,
+      "pvs_researches": 4,
+      "completed_depth_sum": 8,
+      "qsearch_cutoffs": 50,
+      "pvs_cutoffs": 1
+    },
+    {
+      "game": 2,
+      "seed": 20261220,
+      "ai_color": "white",
+      "outcome": "ai",
+      "winner": "white",
+      "plies": 12,
+      "moves": [
+        [
+          8,
+          9
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "seconds": 0.6639686999988044,
+      "ai_moves": 5,
+      "ai_seconds": 0.6008450000081211,
+      "nodes": 192,
+      "cutoffs": 17,
+      "tt_hits": 0,
+      "tt_cutoffs": 0,
+      "tt_stores": 26,
+      "tt_ordering": 4,
+      "nn_policy_calls": 4,
+      "qsearch_nodes": 232,
+      "nn_eval_attempts": 50,
+      "nn_eval_calls": 50,
+      "nn_eval_failures": 0,
+      "pvs_researches": 3,
+      "nn_policy_cache_hits": 4,
+      "killer_history_updates": 1,
+      "completed_depth_sum": 5,
+      "qsearch_cutoffs": 56
+    },
+    {
+      "game": 3,
+      "seed": 20261221,
+      "ai_color": "black",
+      "outcome": "ai",
+      "winner": "black",
+      "plies": 9,
+      "moves": [
+        [
+          5,
+          6
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "seconds": 0.4928940999961924,
+      "ai_moves": 4,
+      "ai_seconds": 0.45073039999988396,
+      "nodes": 141,
+      "cutoffs": 11,
+      "tt_hits": 0,
+      "tt_cutoffs": 0,
+      "tt_stores": 17,
+      "tt_ordering": 3,
+      "nn_policy_calls": 3,
+      "qsearch_nodes": 170,
+      "nn_eval_attempts": 33,
+      "nn_eval_calls": 33,
+      "nn_eval_failures": 0,
+      "pvs_researches": 5,
+      "nn_policy_cache_hits": 3,
+      "killer_history_updates": 2,
+      "completed_depth_sum": 4,
+      "qsearch_cutoffs": 38
+    },
+    {
+      "game": 4,
+      "seed": 20261222,
+      "ai_color": "white",
+      "outcome": "ai",
+      "winner": "white",
+      "plies": 10,
+      "moves": [
+        [
+          8,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          6,
+          9
+        ]
+      ],
+      "seconds": 0.47551440000825096,
+      "ai_moves": 4,
+      "ai_seconds": 0.4239323000074364,
+      "nodes": 171,
+      "cutoffs": 36,
+      "tt_hits": 0,
+      "tt_cutoffs": 0,
+      "tt_stores": 45,
+      "tt_ordering": 3,
+      "nn_policy_calls": 3,
+      "qsearch_nodes": 191,
+      "nn_eval_attempts": 34,
+      "nn_eval_calls": 34,
+      "nn_eval_failures": 0,
+      "pvs_researches": 3,
+      "nn_policy_cache_hits": 3,
+      "killer_history_updates": 2,
+      "pvs_cutoffs": 1,
+      "completed_depth_sum": 6,
+      "qsearch_cutoffs": 33
+    },
+    {
+      "game": 5,
+      "seed": 20261223,
+      "ai_color": "black",
+      "outcome": "ai",
+      "winner": "black",
+      "plies": 9,
+      "moves": [
+        [
+          9,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "seconds": 0.4871975999994902,
+      "ai_moves": 4,
+      "ai_seconds": 0.444879899994703,
+      "nodes": 170,
+      "cutoffs": 22,
+      "tt_hits": 1,
+      "tt_cutoffs": 0,
+      "tt_stores": 30,
+      "tt_ordering": 4,
+      "nn_policy_calls": 3,
+      "qsearch_nodes": 199,
+      "nn_eval_attempts": 34,
+      "nn_eval_calls": 34,
+      "nn_eval_failures": 0,
+      "pvs_researches": 8,
+      "nn_policy_cache_hits": 3,
+      "killer_history_updates": 2,
+      "completed_depth_sum": 5,
+      "qsearch_cutoffs": 42
+    },
+    {
+      "game": 6,
+      "seed": 20261224,
+      "ai_color": "white",
+      "outcome": "opponent",
+      "winner": "black",
+      "plies": 23,
+      "moves": [
+        [
+          5,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          2,
+          10
+        ]
+      ],
+      "seconds": 1.4843582999892533,
+      "ai_moves": 10,
+      "ai_seconds": 1.3554878999566427,
+      "nodes": 308,
+      "cutoffs": 9,
+      "tt_hits": 1,
+      "tt_cutoffs": 0,
+      "tt_stores": 20,
+      "tt_ordering": 7,
+      "nn_policy_calls": 6,
+      "qsearch_nodes": 388,
+      "nn_eval_attempts": 84,
+      "nn_eval_calls": 84,
+      "nn_eval_failures": 0,
+      "nn_policy_cache_hits": 2,
+      "pvs_researches": 7,
+      "killer_history_updates": 2,
+      "completed_depth_sum": 7,
+      "qsearch_cutoffs": 97,
+      "pvs_cutoffs": 1
+    },
+    {
+      "game": 7,
+      "seed": 20261225,
+      "ai_color": "black",
+      "outcome": "ai",
+      "winner": "black",
+      "plies": 11,
+      "moves": [
+        [
+          7,
+          7
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "seconds": 0.6513630999979796,
+      "ai_moves": 5,
+      "ai_seconds": 0.6007890999899246,
+      "nodes": 200,
+      "cutoffs": 15,
+      "tt_hits": 0,
+      "tt_cutoffs": 0,
+      "tt_stores": 24,
+      "tt_ordering": 4,
+      "nn_policy_calls": 4,
+      "qsearch_nodes": 239,
+      "nn_eval_attempts": 52,
+      "nn_eval_calls": 52,
+      "nn_eval_failures": 0,
+      "pvs_researches": 5,
+      "nn_policy_cache_hits": 4,
+      "killer_history_updates": 3,
+      "completed_depth_sum": 5,
+      "qsearch_cutoffs": 68
+    },
+    {
+      "game": 8,
+      "seed": 20261226,
+      "ai_color": "white",
+      "outcome": "ai",
+      "winner": "white",
+      "plies": 10,
+      "moves": [
+        [
+          6,
+          5
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "seconds": 0.5022667000012007,
+      "ai_moves": 4,
+      "ai_seconds": 0.4506291999859968,
+      "nodes": 155,
+      "cutoffs": 18,
+      "tt_hits": 0,
+      "tt_cutoffs": 0,
+      "tt_stores": 25,
+      "tt_ordering": 3,
+      "nn_policy_calls": 3,
+      "qsearch_nodes": 188,
+      "nn_eval_attempts": 34,
+      "nn_eval_calls": 34,
+      "nn_eval_failures": 0,
+      "pvs_researches": 2,
+      "nn_policy_cache_hits": 3,
+      "killer_history_updates": 1,
+      "completed_depth_sum": 4,
+      "qsearch_cutoffs": 43
+    }
+  ],
+  "completed_depth_sum": 44,
+  "killer_history_updates": 17,
+  "nn_eval_attempts": 403,
+  "nn_eval_calls": 403,
+  "nn_eval_failures": 0,
+  "nn_policy_cache_hits": 27,
+  "nn_policy_calls": 31,
+  "pvs_cutoffs": 3,
+  "pvs_researches": 37,
+  "qsearch_cutoffs": 427,
+  "qsearch_nodes": 1923,
+  "tt_cutoffs": 0,
+  "tt_hits": 4,
+  "tt_ordering": 36,
+  "tt_stores": 228,
+  "mean_completed_depth": 1.0232558139534884
+}

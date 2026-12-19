@@ -1,0 +1,32 @@
+[
+  {
+    "name": "normal",
+    "difficulty": "普通",
+    "nn": false,
+    "move": "F6",
+    "detail": "普通 · 完成深度 1/2 · VCF 3 手 · VCT 2 手/2500 节点 · 防守 VCF 2 手 · PVS/Killer · 静态 0 层 · 2716 节点 · 剪枝 15 次 · 1.000 秒 · 评分 -120",
+    "screenshot": "docs\\advanced_gui_normal.png",
+    "plies": 10,
+    "hash_verified": true
+  },
+  {
+    "name": "hard",
+    "difficulty": "困难",
+    "nn": false,
+    "move": "F6",
+    "detail": "困难 · 完成深度 1/5 · VCF 6 手 · VCT 3 手/15000 节点 · 防守 VCF 4 手 · PVS/Killer · 静态 0 层 · 496 节点 · 剪枝 40 次 · 3.000 秒 · 评分 -120",
+    "screenshot": "docs\\advanced_gui_hard.png",
+    "plies": 10,
+    "hash_verified": true
+  },
+  {
+    "name": "nn",
+    "difficulty": "普通",
+    "nn": true,
+    "move": "F6",
+    "detail": "普通 · 完成深度 0/2 · VCF 3 手 · VCT 2 手/2500 节点 · 防守 VCF 2 手 · PVS/Killer · 静态 1 层 · 2583 节点 · 剪枝 0 次 · 1.000 秒 · 评分 -120 · NN Policy 1/Eval 1 · 调用 1/0 · 失败 0",
+    "screenshot": "docs\\advanced_gui_nn.png",
+    "plies": 10,
+    "hash_verified": true
+  }
+]

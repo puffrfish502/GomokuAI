@@ -1,0 +1,4 @@
+真实 Tkinter 主线程点击/落子 + 后台 AI 线程 + PrintWindow 离屏截图。
+forbidden_rejected：黑棋三三禁手：H8；手数 8；窗口 951x887+40+40；截图 docs\forbidden_gui_rejected.png
+white_opening：AI 落在 H8。轮到你执白。；手数 1；窗口 951x887+40+40；截图 docs\white_gui_opening.png
+white_reply：AI 落在 G8。轮到你执白。；手数 3；窗口 951x887+40+40；截图 docs\white_gui_reply.png

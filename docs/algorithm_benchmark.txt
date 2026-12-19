@@ -1,0 +1,11 @@
+alpha_beta         median=0.3306s nodes=414 moves=[(6, 7), (8, 6), (5, 5), (5, 5)]
+pvs                median=0.3252s nodes=390 moves=[(6, 7), (8, 6), (5, 5), (5, 5)]
+pvs_killers        median=0.3257s nodes=396 moves=[(6, 7), (8, 6), (5, 5), (5, 5)]
+lmr_experimental   median=0.3314s nodes=396 moves=[(6, 7), (8, 6), (5, 5), (5, 5)]
+qsearch            median=1.2467s nodes=570 moves=[(6, 6), (8, 6), (5, 5), (5, 5)]
+nn_prior           median=0.3792s nodes=426 moves=[(6, 7), (5, 9), (5, 5), (5, 5)]
+nn_mixed_quiet     median=1.4575s nodes=650 moves=[(6, 6), (5, 9), (5, 5), (5, 5)]
+defense double_three_vct: forced_defense (7, 7) nodes=4752 seconds=0.5877
+defense double_three_exhausted: unknown (7, 7) nodes=2000 seconds=0.2470
+defense no_threat_vct: unknown None nodes=256 seconds=0.0215
+完整基准：docs\algorithm_benchmark.json

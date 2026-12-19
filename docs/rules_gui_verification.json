@@ -1,0 +1,60 @@
+[
+  {
+    "name": "forbidden_rejected",
+    "status": "黑棋三三禁手：H8",
+    "plies": 8,
+    "screenshot": "docs\\forbidden_gui_rejected.png",
+    "geometry": {
+      "window": "951x887+40+40",
+      "root_xy": [
+        48,
+        71
+      ],
+      "canvas_xy": [
+        64,
+        87
+      ]
+    }
+  },
+  {
+    "name": "white_opening",
+    "ai_move": "H8",
+    "status": "AI 落在 H8。轮到你执白。",
+    "plies": 1,
+    "screenshot": "docs\\white_gui_opening.png",
+    "geometry": {
+      "window": "951x887+40+40",
+      "root_xy": [
+        48,
+        71
+      ],
+      "canvas_xy": [
+        64,
+        87
+      ]
+    },
+    "hash_verified": true
+  },
+  {
+    "name": "white_reply",
+    "human_move": "H7",
+    "ai_move": "G8",
+    "detail": "普通 · 完成深度 0/2 · VCF 3 手 · VCT 2 手/2500 节点 · 防守 VCF 2 手 · PVS/Killer · 静态 0 层 · 1 节点 · 剪枝 0 次 · 1.045 秒 · 评分 100",
+    "status": "AI 落在 G8。轮到你执白。",
+    "plies": 3,
+    "screenshot": "docs\\white_gui_reply.png",
+    "geometry": {
+      "window": "951x887+40+40",
+      "root_xy": [
+        48,
+        71
+      ],
+      "canvas_xy": [
+        64,
+        87
+      ]
+    },
+    "geometry_stable": true,
+    "hash_verified": true
+  }
+]

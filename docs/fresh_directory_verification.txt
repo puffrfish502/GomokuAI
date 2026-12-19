@@ -1,0 +1,15 @@
+全新临时目录：C:\Users\17678\AppData\Local\Temp\tmp5dbq6bre\GomokuAI
+复制内容：src/、tests/、docs/、examples/、README.md、.gitignore（无 Git 历史与缓存）
+
+$ python -m src.cli --ai random --seed 1
+输入：H8 → quit
+验证：返回码 0；AI（白）落在 E3。
+
+$ python -m unittest discover -s tests -t .
+...................................................................................................
+----------------------------------------------------------------------
+Ran 99 tests in 59.737s
+
+OK
+
+验证：测试进程返回码 0。

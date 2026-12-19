@@ -1,0 +1,25 @@
+环境: 3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]
+评分: {'five': 100000, 'open_four': 10000, 'four': 5000, 'open_three': 1000, 'three': 100}
+所有结果均来自本次真实运行，时间单位为秒。
+
+VCF 连续冲四: 落点 (7, 7), 节点 1164, 时间 0.173857, 统计 {'vct_nodes': 1164, 'vct_hits': 1, 'vct_budget_exhausted': False}
+VCT 双活三: 落点 (7, 7), 节点 544, 时间 0.075139, 统计 {'vct_nodes': 544, 'vct_hits': 1, 'vct_budget_exhausted': False}
+双活三深度不足: 落点 None, 节点 495, 时间 0.067317, 统计 {'vct_nodes': 495, 'vct_hits': 0, 'vct_budget_exhausted': False}
+单一活三不误报: 落点 None, 节点 1436, 时间 0.165383, 统计 {'vct_nodes': 1436, 'vct_hits': 0, 'vct_budget_exhausted': False}
+防守方反先冲四: 落点 None, 节点 7000, 时间 0.967327, 统计 {'vct_nodes': 7000, 'vct_hits': 0, 'vct_budget_exhausted': False}
+已知战术用例命中: 2/2 个可胜局面；3 个不可证明局面均返回 None。
+
+双活三 VCF 对照: (None, 28) 0.003813 秒
+默认半径 普通 档: 普通 · 完成深度 1/2 · VCF 3 手 · VCT 2 手/2500 节点 · 1759 节点 · 剪枝 0 次 · 0.484 秒 · 评分 100000; 外部计时 0.483852
+默认半径 困难 档: 困难 · 完成深度 1/5 · VCF 6 手 · VCT 3 手/15000 节点 · 1759 节点 · 剪枝 0 次 · 0.467 秒 · 评分 100000; 外部计时 0.466537
+
+常规搜索 VCT 开销对照: 局面 [(7, 7), (7, 8), (8, 8)] 最大深度 4，半径 1，时限 10 秒
+vct_depth=0: 结果 ((6, 6), -920, 4, 1258, 267, 1.0623159000024316), 统计 {'nodes': 1258, 'cutoffs': 267, 'tt_hits': 38, 'tt_cutoffs': 38, 'tt_stores': 324, 'tt_ordering': 93}
+vct_depth=0: 结果 ((6, 6), -920, 4, 1258, 267, 1.071012399999745), 统计 {'nodes': 1258, 'cutoffs': 267, 'tt_hits': 38, 'tt_cutoffs': 38, 'tt_stores': 324, 'tt_ordering': 93}
+vct_depth=0: 结果 ((6, 6), -920, 4, 1258, 267, 1.0801079000011669), 统计 {'nodes': 1258, 'cutoffs': 267, 'tt_hits': 38, 'tt_cutoffs': 38, 'tt_stores': 324, 'tt_ordering': 93}
+vct_depth=2: 结果 ((6, 6), -920, 4, 1628, 267, 1.109177999998792), 统计 {'nodes': 1628, 'cutoffs': 267, 'tt_hits': 38, 'tt_cutoffs': 38, 'tt_stores': 324, 'tt_ordering': 93, 'vct_nodes': 370, 'vct_hits': 0, 'vct_budget_exhausted': False}
+vct_depth=2: 结果 ((6, 6), -920, 4, 1628, 267, 1.0859266000006755), 统计 {'nodes': 1628, 'cutoffs': 267, 'tt_hits': 38, 'tt_cutoffs': 38, 'tt_stores': 324, 'tt_ordering': 93, 'vct_nodes': 370, 'vct_hits': 0, 'vct_budget_exhausted': False}
+vct_depth=2: 结果 ((6, 6), -920, 4, 1628, 267, 1.2486895000001823), 统计 {'nodes': 1628, 'cutoffs': 267, 'tt_hits': 38, 'tt_cutoffs': 38, 'tt_stores': 324, 'tt_ordering': 93, 'vct_nodes': 370, 'vct_hits': 0, 'vct_budget_exhausted': False}
+无 VCT 中位耗时: 1.071012
+VCT 2 手/2500 节点中位耗时: 1.109178
+说明：该小样本只衡量当前实现的战术开销，不代表所有局面或棋力提升幅度。

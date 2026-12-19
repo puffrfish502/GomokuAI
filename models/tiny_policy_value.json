@@ -1,0 +1,247 @@
+{
+  "format_version": 1,
+  "architecture": "4x15x15 -> tanh(64) -> policy(225), value(tanh)",
+  "planes": [
+    "current_player",
+    "opponent",
+    "empty",
+    "last_move"
+  ],
+  "teacher": {
+    "algorithm": "alpha_beta_move",
+    "depth": 1,
+    "tactical_depth": 2,
+    "vcf_depth": 3,
+    "deadline": null,
+    "complete_fixed_depth_only": true
+  },
+  "seed": 20261219,
+  "games": 24,
+  "curated_games": 8,
+  "base_positions": 266,
+  "augmentation": "eight board symmetries after whole-game split",
+  "samples": {
+    "train": 1224,
+    "validation": 592,
+    "test": 312
+  },
+  "train": {
+    "samples": 1224,
+    "policy_accuracy": 0.19281045751633988,
+    "policy_top5": 0.5,
+    "policy_cross_entropy": 3.23933006735409,
+    "value_mse": 0.16931479584937
+  },
+  "validation": {
+    "samples": 592,
+    "policy_accuracy": 0.0777027027027027,
+    "policy_top5": 0.2905405405405405,
+    "policy_cross_entropy": 3.9684820948420345,
+    "value_mse": 0.1849126654702264
+  },
+  "test": {
+    "samples": 312,
+    "policy_accuracy": 0.12179487179487179,
+    "policy_top5": 0.36217948717948717,
+    "policy_cross_entropy": 3.566524701240735,
+    "value_mse": 0.43348153432210285
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "samples": 592,
+      "policy_accuracy": 0.05067567567567568,
+      "policy_top5": 0.15033783783783783,
+      "policy_cross_entropy": 4.953259390753669,
+      "value_mse": 0.2637366926347887
+    },
+    {
+      "epoch": 2,
+      "samples": 592,
+      "policy_accuracy": 0.05067567567567568,
+      "policy_top5": 0.1858108108108108,
+      "policy_cross_entropy": 4.600974108721759,
+      "value_mse": 0.22017399684802905
+    },
+    {
+      "epoch": 3,
+      "samples": 592,
+      "policy_accuracy": 0.052364864864864864,
+      "policy_top5": 0.20945945945945946,
+      "policy_cross_entropy": 4.364381790161133,
+      "value_mse": 0.21670213261166135
+    },
+    {
+      "epoch": 4,
+      "samples": 592,
+      "policy_accuracy": 0.048986486486486486,
+      "policy_top5": 0.22972972972972974,
+      "policy_cross_entropy": 4.242257195550042,
+      "value_mse": 0.19849767233874346
+    },
+    {
+      "epoch": 5,
+      "samples": 592,
+      "policy_accuracy": 0.048986486486486486,
+      "policy_top5": 0.23817567567567569,
+      "policy_cross_entropy": 4.178446898589263,
+      "value_mse": 0.1998033974621747
+    },
+    {
+      "epoch": 6,
+      "samples": 592,
+      "policy_accuracy": 0.0472972972972973,
+      "policy_top5": 0.23648648648648649,
+      "policy_cross_entropy": 4.154157174600138,
+      "value_mse": 0.1962897455370104
+    },
+    {
+      "epoch": 7,
+      "samples": 592,
+      "policy_accuracy": 0.05574324324324324,
+      "policy_top5": 0.23310810810810811,
+      "policy_cross_entropy": 4.146313589972419,
+      "value_mse": 0.19340861810220256
+    },
+    {
+      "epoch": 8,
+      "samples": 592,
+      "policy_accuracy": 0.048986486486486486,
+      "policy_top5": 0.23817567567567569,
+      "policy_cross_entropy": 4.123619801289326,
+      "value_mse": 0.19479613690762906
+    },
+    {
+      "epoch": 9,
+      "samples": 592,
+      "policy_accuracy": 0.05067567567567568,
+      "policy_top5": 0.23817567567567569,
+      "policy_cross_entropy": 4.120849403175148,
+      "value_mse": 0.18999954816457387
+    },
+    {
+      "epoch": 10,
+      "samples": 592,
+      "policy_accuracy": 0.05912162162162162,
+      "policy_top5": 0.23141891891891891,
+      "policy_cross_entropy": 4.1186812117293075,
+      "value_mse": 0.1888912078496572
+    },
+    {
+      "epoch": 11,
+      "samples": 592,
+      "policy_accuracy": 0.05574324324324324,
+      "policy_top5": 0.24662162162162163,
+      "policy_cross_entropy": 4.1052217225770695,
+      "value_mse": 0.18855392932891846
+    },
+    {
+      "epoch": 12,
+      "samples": 592,
+      "policy_accuracy": 0.052364864864864864,
+      "policy_top5": 0.24324324324324326,
+      "policy_cross_entropy": 4.104345063905458,
+      "value_mse": 0.18744424227121714
+    },
+    {
+      "epoch": 13,
+      "samples": 592,
+      "policy_accuracy": 0.05912162162162162,
+      "policy_top5": 0.2516891891891892,
+      "policy_cross_entropy": 4.087866705817145,
+      "value_mse": 0.18674201578707308
+    },
+    {
+      "epoch": 14,
+      "samples": 592,
+      "policy_accuracy": 0.060810810810810814,
+      "policy_top5": 0.2483108108108108,
+      "policy_cross_entropy": 4.081128455497123,
+      "value_mse": 0.18430638957667994
+    },
+    {
+      "epoch": 15,
+      "samples": 592,
+      "policy_accuracy": 0.06587837837837837,
+      "policy_top5": 0.24324324324324326,
+      "policy_cross_entropy": 4.068644446295661,
+      "value_mse": 0.18700238498481545
+    },
+    {
+      "epoch": 16,
+      "samples": 592,
+      "policy_accuracy": 0.06418918918918919,
+      "policy_top5": 0.2533783783783784,
+      "policy_cross_entropy": 4.062739088728621,
+      "value_mse": 0.18264259518803777
+    },
+    {
+      "epoch": 17,
+      "samples": 592,
+      "policy_accuracy": 0.07432432432432433,
+      "policy_top5": 0.25844594594594594,
+      "policy_cross_entropy": 4.051119366207638,
+      "value_mse": 0.18873274648511731
+    },
+    {
+      "epoch": 18,
+      "samples": 592,
+      "policy_accuracy": 0.06587837837837837,
+      "policy_top5": 0.27533783783783783,
+      "policy_cross_entropy": 4.043039579649229,
+      "value_mse": 0.1837373617533091
+    },
+    {
+      "epoch": 19,
+      "samples": 592,
+      "policy_accuracy": 0.07432432432432433,
+      "policy_top5": 0.2668918918918919,
+      "policy_cross_entropy": 4.026691333667652,
+      "value_mse": 0.1835442169292553
+    },
+    {
+      "epoch": 20,
+      "samples": 592,
+      "policy_accuracy": 0.07263513513513513,
+      "policy_top5": 0.2719594594594595,
+      "policy_cross_entropy": 4.016945916253167,
+      "value_mse": 0.1830710913683917
+    },
+    {
+      "epoch": 21,
+      "samples": 592,
+      "policy_accuracy": 0.07601351351351351,
+      "policy_top5": 0.2905405405405405,
+      "policy_cross_entropy": 3.9967299796439506,
+      "value_mse": 0.18797737843281515
+    },
+    {
+      "epoch": 22,
+      "samples": 592,
+      "policy_accuracy": 0.07263513513513513,
+      "policy_top5": 0.2719594594594595,
+      "policy_cross_entropy": 3.9922302864693306,
+      "value_mse": 0.18701012070114548
+    },
+    {
+      "epoch": 23,
+      "samples": 592,
+      "policy_accuracy": 0.08952702702702703,
+      "policy_top5": 0.2922297297297297,
+      "policy_cross_entropy": 3.973362484493771,
+      "value_mse": 0.1838773166811144
+    },
+    {
+      "epoch": 24,
+      "samples": 592,
+      "policy_accuracy": 0.0777027027027027,
+      "policy_top5": 0.2905405405405405,
+      "policy_cross_entropy": 3.9684820948420345,
+      "value_mse": 0.1849126654702264
+    }
+  ],
+  "data_sha256": "85358147ca26def11b7cee8a4a07ab375899ea0f89393ac05c9de8b731adb644",
+  "weights_sha256": "2346434c0ea21221e7a2252a9b48da85343c564d123d2428c4eda71c5ad28a05",
+  "default_enabled": false,
+  "limitation": "小规模教师蒸馏，不代表超越教师或具有通用五子棋棋力"
+}

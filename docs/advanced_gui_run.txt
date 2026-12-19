@@ -1,0 +1,10 @@
+真实 Tkinter 后台线程 + 主线程落子 + PrintWindow 离屏截图。
+normal 应手：F6
+搜索详情：普通 · 完成深度 1/2 · VCF 3 手 · VCT 2 手/2500 节点 · 防守 VCF 2 手 · PVS/Killer · 静态 0 层 · 2716 节点 · 剪枝 15 次 · 1.000 秒 · 评分 -120
+截图：docs\advanced_gui_normal.png；哈希对账：通过
+hard 应手：F6
+搜索详情：困难 · 完成深度 1/5 · VCF 6 手 · VCT 3 手/15000 节点 · 防守 VCF 4 手 · PVS/Killer · 静态 0 层 · 504 节点 · 剪枝 44 次 · 3.000 秒 · 评分 -120
+截图：docs\advanced_gui_hard.png；哈希对账：通过
+nn 应手：F6
+搜索详情：普通 · 完成深度 0/2 · VCF 3 手 · VCT 2 手/2500 节点 · 防守 VCF 2 手 · PVS/Killer · 静态 1 层 · 2584 节点 · 剪枝 0 次 · 1.000 秒 · 评分 -120 · NN Policy 1/Eval 1 · 调用 1/0 · 失败 0
+截图：docs\advanced_gui_nn.png；哈希对账：通过

@@ -1,0 +1,671 @@
+{
+  "config": {
+    "games": 8,
+    "ai": "alphabeta",
+    "opponent": "greedy",
+    "depth": 2,
+    "time_limit": 0.15,
+    "radius": 1,
+    "seed": 20261219,
+    "opening": 2,
+    "search_options": {
+      "defense_vcf_depth": 0,
+      "defense_vct_depth": 0,
+      "defense_vct_budget": 15000,
+      "use_pvs": true,
+      "use_killers": true,
+      "use_lmr": false,
+      "qsearch_depth": 0,
+      "qsearch_budget": 2000,
+      "use_nn_prior": false,
+      "use_nn_eval": false,
+      "nn_weight": 0.25,
+      "nn_eval_calls": 64
+    }
+  },
+  "ai_wins": 5,
+  "ai_losses": 3,
+  "draws": 0,
+  "total_seconds": 4.759469900003751,
+  "ai_seconds": 4.158760399965104,
+  "ai_moves": 48,
+  "nodes": 3100,
+  "cutoffs": 596,
+  "records": [
+    {
+      "game": 1,
+      "seed": 20261219,
+      "ai_color": "black",
+      "outcome": "ai",
+      "winner": "black",
+      "plies": 25,
+      "moves": [
+        [
+          8,
+          8
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "seconds": 1.3119510999968043,
+      "ai_moves": 12,
+      "ai_seconds": 1.1718486999743618,
+      "nodes": 783,
+      "cutoffs": 132,
+      "tt_hits": 3,
+      "tt_cutoffs": 0,
+      "tt_stores": 164,
+      "tt_ordering": 14,
+      "pvs_researches": 5,
+      "killer_history_updates": 6,
+      "completed_depth_sum": 18,
+      "pvs_cutoffs": 1
+    },
+    {
+      "game": 2,
+      "seed": 20261220,
+      "ai_color": "white",
+      "outcome": "opponent",
+      "winner": "black",
+      "plies": 15,
+      "moves": [
+        [
+          8,
+          9
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          10,
+          5
+        ]
+      ],
+      "seconds": 0.7320926999964286,
+      "ai_moves": 6,
+      "ai_seconds": 0.6431680000241613,
+      "nodes": 445,
+      "cutoffs": 85,
+      "tt_hits": 2,
+      "tt_cutoffs": 0,
+      "tt_stores": 103,
+      "tt_ordering": 8,
+      "killer_history_updates": 3,
+      "pvs_cutoffs": 2,
+      "completed_depth_sum": 10,
+      "pvs_researches": 3
+    },
+    {
+      "game": 3,
+      "seed": 20261221,
+      "ai_color": "black",
+      "outcome": "opponent",
+      "winner": "white",
+      "plies": 18,
+      "moves": [
+        [
+          5,
+          6
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          10,
+          6
+        ],
+        [
+          5,
+          11
+        ]
+      ],
+      "seconds": 0.866088499999023,
+      "ai_moves": 8,
+      "ai_seconds": 0.7700367999932496,
+      "nodes": 580,
+      "cutoffs": 89,
+      "tt_hits": 1,
+      "tt_cutoffs": 0,
+      "tt_stores": 110,
+      "tt_ordering": 9,
+      "killer_history_updates": 5,
+      "completed_depth_sum": 12,
+      "pvs_cutoffs": 1,
+      "pvs_researches": 2
+    },
+    {
+      "game": 4,
+      "seed": 20261222,
+      "ai_color": "white",
+      "outcome": "ai",
+      "winner": "white",
+      "plies": 10,
+      "moves": [
+        [
+          8,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          6,
+          9
+        ]
+      ],
+      "seconds": 0.30077040000469424,
+      "ai_moves": 4,
+      "ai_seconds": 0.23552800000470597,
+      "nodes": 187,
+      "cutoffs": 45,
+      "tt_hits": 0,
+      "tt_cutoffs": 0,
+      "tt_stores": 55,
+      "tt_ordering": 3,
+      "killer_history_updates": 2,
+      "pvs_cutoffs": 2,
+      "completed_depth_sum": 7,
+      "pvs_researches": 1
+    },
+    {
+      "game": 5,
+      "seed": 20261223,
+      "ai_color": "black",
+      "outcome": "ai",
+      "winner": "black",
+      "plies": 9,
+      "moves": [
+        [
+          9,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "seconds": 0.2652636999991955,
+      "ai_moves": 4,
+      "ai_seconds": 0.2277408999943873,
+      "nodes": 213,
+      "cutoffs": 49,
+      "tt_hits": 1,
+      "tt_cutoffs": 0,
+      "tt_stores": 60,
+      "tt_ordering": 4,
+      "killer_history_updates": 4,
+      "pvs_researches": 1,
+      "completed_depth_sum": 7
+    },
+    {
+      "game": 6,
+      "seed": 20261224,
+      "ai_color": "white",
+      "outcome": "ai",
+      "winner": "white",
+      "plies": 10,
+      "moves": [
+        [
+          5,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "seconds": 0.2863467999995919,
+      "ai_moves": 4,
+      "ai_seconds": 0.2374130999960471,
+      "nodes": 233,
+      "cutoffs": 48,
+      "tt_hits": 2,
+      "tt_cutoffs": 0,
+      "tt_stores": 60,
+      "tt_ordering": 5,
+      "pvs_researches": 3,
+      "killer_history_updates": 4,
+      "pvs_cutoffs": 1,
+      "completed_depth_sum": 7
+    },
+    {
+      "game": 7,
+      "seed": 20261225,
+      "ai_color": "black",
+      "outcome": "opponent",
+      "winner": "white",
+      "plies": 14,
+      "moves": [
+        [
+          7,
+          7
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          11,
+          6
+        ]
+      ],
+      "seconds": 0.6138413000007858,
+      "ai_moves": 6,
+      "ai_seconds": 0.54008919998887,
+      "nodes": 432,
+      "cutoffs": 93,
+      "tt_hits": 1,
+      "tt_cutoffs": 0,
+      "tt_stores": 110,
+      "tt_ordering": 7,
+      "killer_history_updates": 7,
+      "completed_depth_sum": 10,
+      "pvs_researches": 2
+    },
+    {
+      "game": 8,
+      "seed": 20261226,
+      "ai_color": "white",
+      "outcome": "ai",
+      "winner": "white",
+      "plies": 10,
+      "moves": [
+        [
+          6,
+          5
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "seconds": 0.38293290000001434,
+      "ai_moves": 4,
+      "ai_seconds": 0.3329356999893207,
+      "nodes": 227,
+      "cutoffs": 55,
+      "tt_hits": 0,
+      "tt_cutoffs": 0,
+      "tt_stores": 65,
+      "tt_ordering": 3,
+      "killer_history_updates": 2,
+      "pvs_cutoffs": 2,
+      "completed_depth_sum": 7,
+      "pvs_researches": 1
+    }
+  ],
+  "completed_depth_sum": 78,
+  "killer_history_updates": 33,
+  "pvs_cutoffs": 9,
+  "pvs_researches": 18,
+  "tt_cutoffs": 0,
+  "tt_hits": 10,
+  "tt_ordering": 53,
+  "tt_stores": 727,
+  "mean_completed_depth": 1.625
+}

@@ -147,6 +147,36 @@ class TestForbiddenMoves(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "黑棋四四禁手"):
             board.place(7, 7)
 
+    def test_four_that_can_only_become_overline_is_not_a_four(self):
+        # 横向 A8 B8 C8 _ [E8] F8：补 D8 会连成六子，只是长连点，不是四；
+        # 竖向 E5-E7 加 E8 才是真正的四，所以 E8 不是四四禁手
+        black = [(7, 0), (7, 1), (7, 2), (7, 5), (4, 4), (5, 4), (6, 4)]
+        board = prepare_black(Board(forbidden=True), black)
+        self.assertIsNone(board.forbidden_reason(7, 4))
+        board.place(7, 4)
+        self.assertEqual(board.winner, EMPTY)
+
+    def test_three_whose_four_ends_in_overline_is_not_a_three(self):
+        # 横向 A8 _ _ D8 E8 [F8] _ H8(白)：延伸成 C8-F8 后补 B8 是长连，
+        # 延伸成 D8-G8 后 H8 被白子挡住，都成不了活四，因此不算三
+        moves = [(7, 0), (7, 7), (7, 3), (0, 14), (7, 4), (2, 14),
+                 (5, 5), (4, 14), (6, 5), (6, 14)]
+        board = Board.from_moves(moves, forbidden=True)
+        self.assertIsNone(board.forbidden_reason(7, 5))
+        control = Board.from_moves(moves[2:], forbidden=True)
+        # 对照：去掉 A8 后横向是真活三，与竖向活三构成三三
+        self.assertEqual(control.current_player, BLACK)
+        self.assertEqual(control.forbidden_reason(7, 5), "黑棋三三禁手")
+
+    def test_three_whose_only_extension_is_forbidden_is_not_a_three(self):
+        # 横向 D7 [E7] F7 是活三；竖向 E7-E9 往下延伸会被 E12 逼成长连，
+        # 往上延伸的 E6 又与两条斜线构成三三禁手，所以竖向是假三，E7 可以落
+        black = [(4, 3), (4, 5), (6, 3), (6, 5), (7, 4), (8, 4), (11, 4)]
+        board = prepare_black(Board(forbidden=True), black)
+        self.assertEqual(board.forbidden_reason(5, 4), "黑棋三三禁手")
+        self.assertIsNone(board.forbidden_reason(6, 4))
+        board.place(6, 4)
+
     def test_overline_is_rejected_instead_of_winning(self):
         moves = [(7, 3), (7, 4), (7, 5), (7, 7), (7, 8), (7, 9)]
         board = prepare_black(Board(forbidden=True), moves)

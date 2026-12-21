@@ -6,6 +6,8 @@ WIN_LENGTH = 5
 EMPTY, BLACK, WHITE = 0, 1, 2
 DIRECTIONS = ((0, 1), (1, 0), (1, 1), (1, -1))
 SYMBOLS = {EMPTY: ".", BLACK: "X", WHITE: "O"}
+# 判断三三时，延伸点本身是否三三需要递归判断；限制层数避免极端局面过慢
+FORBIDDEN_RECURSION_LIMIT = 3
 ZOBRIST_SIDE_KEY = random.Random(0x474F4D4F4B55).getrandbits(64)
 
 
@@ -137,7 +139,7 @@ class Board:
         finally:
             self.grid[r][c] = EMPTY
 
-    def _forbidden_at(self, r, c, check_three=True):
+    def _forbidden_at(self, r, c, check_three=True, depth=0):
         lengths = [1 + self._count(r, c, dr, dc, BLACK) +
                    self._count(r, c, -dr, -dc, BLACK)
                    for dr, dc in DIRECTIONS]
@@ -147,7 +149,11 @@ class Board:
             return None
         if len(self._four_signatures(r, c)) >= 2:
             return "黑棋四四禁手"
-        if check_three and len(self._three_signatures(r, c)) >= 2:
+        # 先只按长连/四四排除延伸点做粗判；粗判不到两个三就不可能是三三。
+        # 粗判成立时再递归检查延伸点本身是不是三三，排除“假三”。
+        if (check_three and len(self._three_signatures(r, c, depth)) >= 2 and
+                (depth >= FORBIDDEN_RECURSION_LIMIT or len(self._three_signatures(
+                    r, c, depth, recursive=True)) >= 2)):
             return "黑棋三三禁手"
         return None
 
@@ -163,11 +169,15 @@ class Board:
                     continue
                 if any(self.grid[rr][cc] == WHITE for rr, cc in cells):
                     continue
+                # 补上空点后若与窗口外的黑子连成六子以上，是长连而不是五，这一窗口不算四
+                if (self._is_black(cells[0][0] - dr, cells[0][1] - dc) or
+                        self._is_black(cells[-1][0] + dr, cells[-1][1] + dc)):
+                    continue
                 signatures.add(frozenset(
                     (rr, cc) for rr, cc in cells if self.grid[rr][cc] == BLACK))
         return signatures
 
-    def _three_signatures(self, r, c):
+    def _three_signatures(self, r, c, depth=0, recursive=False):
         signatures = set()
         for dr, dc in DIRECTIONS:
             for distance in range(-4, 5):
@@ -178,7 +188,8 @@ class Board:
                     continue
                 self.grid[rr][cc] = BLACK
                 try:
-                    if self._forbidden_at(rr, cc, check_three=False):
+                    if self._forbidden_at(rr, cc, check_three=recursive,
+                                          depth=depth + 1):
                         continue
                     for start in range(-3, 1):
                         segment = [(rr + (start + i) * dr, cc + (start + i) * dc)
@@ -190,12 +201,18 @@ class Board:
                             continue
                         before = (segment[0][0] - dr, segment[0][1] - dc)
                         after = (segment[-1][0] + dr, segment[-1][1] + dc)
-                        if self.is_empty(*before) and self.is_empty(*after):
+                        # 活四要求两端补子都恰好成五：端点外侧再有黑子就会成长连
+                        if (self.is_empty(*before) and self.is_empty(*after) and
+                                not self._is_black(before[0] - dr, before[1] - dc) and
+                                not self._is_black(after[0] + dr, after[1] + dc)):
                             signatures.add(frozenset(
                                 cell for cell in segment if cell != (rr, cc)))
                 finally:
                     self.grid[rr][cc] = EMPTY
         return signatures
+
+    def _is_black(self, r, c):
+        return self.inside(r, c) and self.grid[r][c] == BLACK
 
     # 只从最后一手向两侧延伸，避免每步扫全盘
     def _is_winning_move(self, r, c, player):

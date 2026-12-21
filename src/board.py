@@ -149,11 +149,7 @@ class Board:
             return None
         if len(self._four_signatures(r, c)) >= 2:
             return "黑棋四四禁手"
-        # 先只按长连/四四排除延伸点做粗判；粗判不到两个三就不可能是三三。
-        # 粗判成立时再递归检查延伸点本身是不是三三，排除“假三”。
-        if (check_three and len(self._three_signatures(r, c, depth)) >= 2 and
-                (depth >= FORBIDDEN_RECURSION_LIMIT or len(self._three_signatures(
-                    r, c, depth, recursive=True)) >= 2)):
+        if check_three and self._is_double_three(r, c, depth):
             return "黑棋三三禁手"
         return None
 
@@ -177,8 +173,35 @@ class Board:
                     (rr, cc) for rr, cc in cells if self.grid[rr][cc] == BLACK))
         return signatures
 
-    def _three_signatures(self, r, c, depth=0, recursive=False):
-        signatures = set()
+    def _is_double_three(self, r, c, depth):
+        # 粗判：延伸点只排除长连/四四，记下每个三（以原有黑子为签名）的可用延伸点
+        extensions = self._three_extensions(r, c)
+        if len(extensions) < 2:
+            return False
+        if depth >= FORBIDDEN_RECURSION_LIMIT:
+            return True
+        # 精判：一个三至少要有一个延伸点本身不是禁手（含三三），否则是“假三”。
+        # 按需逐点检查，凑够两个真三立即返回；同一延伸点只查一次。
+        legal = {}
+        real = 0
+        for points in extensions.values():
+            for point in points:
+                if point not in legal:
+                    rr, cc = point
+                    self.grid[rr][cc] = BLACK
+                    try:
+                        legal[point] = not self._forbidden_at(rr, cc, depth=depth + 1)
+                    finally:
+                        self.grid[rr][cc] = EMPTY
+                if legal[point]:
+                    real += 1
+                    break
+            if real >= 2:
+                return True
+        return False
+
+    def _three_extensions(self, r, c):
+        extensions = {}
         for dr, dc in DIRECTIONS:
             for distance in range(-4, 5):
                 if distance == 0:
@@ -188,8 +211,7 @@ class Board:
                     continue
                 self.grid[rr][cc] = BLACK
                 try:
-                    if self._forbidden_at(rr, cc, check_three=recursive,
-                                          depth=depth + 1):
+                    if self._forbidden_at(rr, cc, check_three=False):
                         continue
                     for start in range(-3, 1):
                         segment = [(rr + (start + i) * dr, cc + (start + i) * dc)
@@ -205,11 +227,14 @@ class Board:
                         if (self.is_empty(*before) and self.is_empty(*after) and
                                 not self._is_black(before[0] - dr, before[1] - dc) and
                                 not self._is_black(after[0] + dr, after[1] + dc)):
-                            signatures.add(frozenset(
-                                cell for cell in segment if cell != (rr, cc)))
+                            signature = frozenset(
+                                cell for cell in segment if cell != (rr, cc))
+                            points = extensions.setdefault(signature, [])
+                            if (rr, cc) not in points:
+                                points.append((rr, cc))
                 finally:
                     self.grid[rr][cc] = EMPTY
-        return signatures
+        return extensions
 
     def _is_black(self, r, c):
         return self.inside(r, c) and self.grid[r][c] == BLACK
